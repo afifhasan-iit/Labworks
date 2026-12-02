@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>6. Inline SVG</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  svg { border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+
+  <h1>Inline &lt;svg&gt; Demo</h1>
+
+  <p>Click the circle to change its color (confirms it's a live DOM node):</p>
+
+  <svg width="200" height="200">
+    <circle cx="100" cy="100" r="80" fill="#3498db" />
+    <rect x="20" y="20" width="60" height="60" fill="#e74c3c" />
+    <circle id="dot" cx="100" cy="100" r="15" fill="yellow"
+            onclick="this.setAttribute('fill', this.getAttribute('fill')==='yellow' ? 'orange' : 'yellow')"
+            style="cursor:pointer;" />
+    <text x="40" y="190" font-size="14">Inline SVG Demo</text>
+  </svg>
+
+  <h2>Legacy fallback: raster image via &lt;picture&gt;</h2>
+  <picture>
+    <source srcset="icon.svg" type="image/svg+xml">
+    <img src="icon-fallback.png" alt="Fallback raster icon for browsers without SVG support" width="150">
+  </picture>
+
+  <script>
+    function supportsSVG() {
+      return !!(document.createElementNS &&
+        document.createElementNS('http://www.w3.org/2000/svg', 'svg').createSVGRect);
+    }
+    console.log('SVG supported:', supportsSVG());
+  </script>
+
+</body>
+</html>

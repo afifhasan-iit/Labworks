@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>10. Geolocation API</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  button { padding: 0.5rem 1rem; }
+</style>
+</head>
+<body>
+
+  <h1>Geolocation API Demo</h1>
+
+  <button onclick="locate()">Find My Location</button>
+  <p id="output"></p>
+
+  <script>
+    function locate() {
+      if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          pos => {
+            document.getElementById('output').textContent =
+              'Lat: ' + pos.coords.latitude + ', Lng: ' + pos.coords.longitude;
+          },
+          err => {
+            document.getElementById('output').textContent =
+              'Permission denied or unavailable (code ' + err.code + ')';
+          }
+        );
+      } else {
+        // ===== Legacy fallback: IP-based geolocation service =====
+        document.getElementById('output').textContent = 'Native geolocation unsupported — falling back to IP lookup...';
+        fetch('https://ipinfo.io/json')
+          .then(res => res.json())
+          .then(data => {
+            document.getElementById('output').textContent =
+              'Approx. location (IP-based): ' + data.loc + ' (' + data.city + ')';
+          })
+          .catch(() => {
+            document.getElementById('output').textContent = 'Location unavailable.';
+          });
+      }
+    }
+    console.log('Native geolocation supported:', 'geolocation' in navigator);
+  </script>
+
+</body>
+</html>

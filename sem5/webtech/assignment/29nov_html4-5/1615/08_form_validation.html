@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>8. Client-Side Form Validation Attributes</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  label { display:block; margin:1rem 0 0.2rem; font-weight:bold; }
+</style>
+</head>
+<body>
+
+  <h1>placeholder / required / pattern Demo</h1>
+
+  <form id="demoForm">
+    <label for="uname">Username (4-12 letters/numbers, required)</label>
+    <input type="text" id="uname" placeholder="e.g. afif1615" required pattern="[A-Za-z0-9]{4,12}">
+
+    <label for="pw">Password (min 8 chars, required)</label>
+    <input type="password" id="pw" minlength="8" required>
+
+    <br><br>
+    <input type="submit" value="Submit">
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    const uname = document.getElementById('uname');
+    document.getElementById('demoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('result').textContent =
+        'Username valid: ' + uname.checkValidity() +
+        (uname.checkValidity() ? '' : ' (' + uname.validationMessage + ')');
+    });
+
+    // Feature detection for legacy fallback branch
+    const supportsRequired = 'required' in document.createElement('input');
+    console.log('Native "required" supported:', supportsRequired);
+    // Legacy fallback: if false, a library like h5Validate / webshims-lib
+    // would intercept submit and re-implement this check in JS.
+  </script>
+
+</body>
+</html>

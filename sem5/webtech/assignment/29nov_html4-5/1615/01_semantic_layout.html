@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>1. HTML5 Semantic Layout Elements</title>
+<!--[if lt IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+<![endif]-->
+<style>
+  header, nav, footer, main { display: block; } /* legacy-browser safety net */
+  body { font-family: sans-serif; margin: 2rem; }
+  header { background:#2c3e50; color:#fff; padding:1rem; }
+  nav ul { list-style:none; display:flex; gap:1rem; padding:0; }
+  nav a { color:#fff; text-decoration:none; }
+  main { padding:1rem 0; }
+  footer { background:#22839b; padding:1rem; text-align:center; }
+</style>
+</head>
+<body>
+
+  <header>
+    <h1>Site Title</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <p>This page demonstrates the HTML5 semantic layout elements
+       &lt;header&gt;, &lt;nav&gt;, and &lt;footer&gt;.</p>
+    <p>Open DevTools &rarr; Elements &rarr; Accessibility pane to see
+       these mapped to landmark roles (banner, navigation, contentinfo).</p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 My Site — Legacy fallback: html5shiv.js via conditional comment for IE &lt; 9</p>
+  </footer>
+
+</body>
+</html>

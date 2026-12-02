@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>5. 2D Canvas Drawing API</title>
+<!--[if lt IE 9]>
+  <script src="excanvas.js"></script>
+<![endif]-->
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  canvas { border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+
+  <h1>HTML5 &lt;canvas&gt; Demo</h1>
+
+  <canvas id="myCanvas" width="400" height="200">
+    <!-- ===== Legacy fallback content ===== -->
+    Your browser does not support canvas.
+    <img src="chart-fallback.png" alt="Static fallback chart">
+  </canvas>
+
+  <p><canvas id="ball" width="300" height="150"></canvas></p>
+
+  <script>
+    function supportsCanvas() {
+      const elem = document.createElement('canvas');
+      return !!(elem.getContext && elem.getContext('2d'));
+    }
+    console.log('Canvas supported:', supportsCanvas());
+
+    if (supportsCanvas()) {
+      // Static shapes
+      const ctx = document.getElementById('myCanvas').getContext('2d');
+      ctx.fillStyle = '#3498db';
+      ctx.fillRect(20, 20, 150, 100);
+
+      ctx.beginPath();
+      ctx.arc(250, 70, 50, 0, Math.PI * 2);
+      ctx.fillStyle = '#e74c3c';
+      ctx.fill();
+
+      ctx.font = '20px sans-serif';
+      ctx.fillStyle = '#000';
+      ctx.fillText('Canvas Demo', 100, 170);
+
+      // Simple animation
+      const actx = document.getElementById('ball').getContext('2d');
+      let x = 0;
+      function frame() {
+        actx.clearRect(0, 0, 300, 150);
+        actx.beginPath();
+        actx.arc(x, 75, 20, 0, Math.PI * 2);
+        actx.fillStyle = 'green';
+        actx.fill();
+        x = (x + 2) % 300;
+        requestAnimationFrame(frame);
+      }
+      frame();
+    }
+  </script>
+
+</body>
+</html>

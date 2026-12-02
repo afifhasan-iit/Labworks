@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>4. Native Audio Embedding</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  input[type=range] { vertical-align: middle; }
+</style>
+</head>
+<body>
+
+  <h1>HTML5 &lt;audio&gt; Demo</h1>
+
+  <audio id="myAudio" controls>
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" type="audio/mpeg">
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.ogg" type="audio/ogg">
+
+    <!-- ===== Legacy fallback (no native <audio> support) ===== -->
+    <object width="200" height="40" data="audio-player.swf">
+      <param name="movie" value="audio-player.swf?file=t-rex-roar.mp3" />
+      <p>Your browser doesn't support HTML5 audio.
+         <a href="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3">Download the audio file</a> instead.
+      </p>
+    </object>
+  </audio>
+
+  <p>
+    <button onclick="document.getElementById('myAudio').play()">▶ Play</button>
+    <button onclick="document.getElementById('myAudio').pause()">⏸ Pause</button>
+    Volume:
+    <input type="range" min="0" max="1" step="0.1" value="1"
+           onchange="document.getElementById('myAudio').volume=this.value">
+  </p>
+
+  <script>
+    const a = document.createElement('audio');
+    console.log('MP3 support:', a.canPlayType('audio/mpeg'));
+    console.log('OGG support:', a.canPlayType('audio/ogg'));
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>9. Web Storage API</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  input, button { padding: 0.4rem; margin: 0.2rem 0; }
+</style>
+</head>
+<body>
+
+  <h1>localStorage / sessionStorage Demo</h1>
+
+  <label>Username: <input type="text" id="usernameInput" placeholder="Enter name"></label><br>
+  <button onclick="saveName()">Save to localStorage</button>
+  <button onclick="loadName()">Load from localStorage</button>
+  <button onclick="clearName()">Clear</button>
+
+  <p id="output"></p>
+
+  <script>
+    // ----- Feature detection -----
+    function supportsStorage() {
+      try {
+        return 'localStorage' in window && window.localStorage !== null;
+      } catch (e) {
+        return false;
+      }
+    }
+    console.log('Web Storage supported:', supportsStorage());
+
+    // ----- Minimal cookie-based fallback polyfill -----
+    const storageShim = {
+      setItem: function(k, v) {
+        if (supportsStorage()) return localStorage.setItem(k, v);
+        document.cookie = k + '=' + encodeURIComponent(v) + ';path=/;max-age=31536000';
+      },
+      getItem: function(k) {
+        if (supportsStorage()) return localStorage.getItem(k);
+        const match = document.cookie.match(new RegExp('(^| )' + k + '=([^;]+)'));
+        return match ? decodeURIComponent(match[2]) : null;
+      },
+      removeItem: function(k) {
+        if (supportsStorage()) return localStorage.removeItem(k);
+        document.cookie = k + '=;path=/;max-age=0';
+      }
+    };
+
+    function saveName() {
+      const val = document.getElementById('usernameInput').value;
+      storageShim.setItem('demo_username', val);
+      document.getElementById('output').textContent = 'Saved: ' + val;
+    }
+    function loadName() {
+      const val = storageShim.getItem('demo_username');
+      document.getElementById('output').textContent = 'Loaded: ' + (val || '(nothing stored)');
+    }
+    function clearName() {
+      storageShim.removeItem('demo_username');
+      document.getElementById('output').textContent = 'Cleared.';
+    }
+  </script>
+
+</body>
+</html>

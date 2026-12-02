@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>7. Enhanced Form Input Types</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  label { display:block; margin:1rem 0 0.2rem; font-weight:bold; }
+  .fallback-note { font-size: 0.8em; color: #888; }
+</style>
+</head>
+<body>
+
+  <h1>Enhanced HTML5 Input Types</h1>
+
+  <form>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="user_email" placeholder="you@example.com">
+
+    <label for="bday">Date of Birth</label>
+    <input type="date" id="bday" name="birthday">
+
+    <label for="vol">Volume (range)</label>
+    <input type="range" id="vol" min="0" max="100" value="50">
+
+    <label for="col">Favorite Color</label>
+    <input type="color" id="col" name="favcolor" value="#ff0000">
+
+    <label for="qty">Quantity (number)</label>
+    <input type="number" id="qty" min="1" max="10" value="1">
+
+    <br><br>
+    <input type="submit" value="Submit">
+  </form>
+
+  <p class="fallback-note">
+    Legacy fallback: in browsers without native support, each input above
+    silently degrades to a plain type="text" box — still usable, just without
+    the native picker UI. Modernizr + webshims-lib can inject matching JS-built
+    UI widgets (jQuery UI Datepicker, jQuery Simple Color) when detection fails.
+  </p>
+
+  <script>
+    // Feature detection pattern (Modernizr-style)
+    function testInputType(type) {
+      const input = document.createElement('input');
+      input.setAttribute('type', type);
+      return input.type === type;
+    }
+    ['email','date','range','color','number'].forEach(t => {
+      console.log(t, 'supported:', testInputType(t));
+    });
+  </script>
+
+</body>
+</html>

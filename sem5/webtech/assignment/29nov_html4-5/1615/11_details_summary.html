@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>11. Disclosure Widget (details/summary)</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  summary { cursor: pointer; font-weight: bold; }
+  .manual-toggle-header { cursor:pointer; font-weight:bold; background:#eee; padding:0.5rem; }
+  .manual-toggle-body { padding: 0.5rem; display:none; border:1px solid #eee; }
+</style>
+</head>
+<body>
+
+  <h1>&lt;details&gt; / &lt;summary&gt; Demo</h1>
+
+  <details>
+    <summary>What is HTML5? (native, click to expand)</summary>
+    <p>HTML5 is the fifth major revision of the HTML standard, adding semantic
+       elements, native media support, and many new JavaScript APIs.</p>
+  </details>
+
+  <details open>
+    <summary>This one starts open</summary>
+    <p>Controlled via the "open" attribute.</p>
+  </details>
+
+  <h2>Legacy fallback (manual div + JS toggle)</h2>
+  <div class="manual-toggle-header" onclick="document.getElementById('manualBody').style.display =
+      document.getElementById('manualBody').style.display === 'block' ? 'none' : 'block';">
+    Click to expand (fallback version for browsers without &lt;details&gt;)
+  </div>
+  <div class="manual-toggle-body" id="manualBody">
+    <p>This is the pre-HTML5 pattern: a div-based toggle built entirely with JavaScript,
+       used as the fallback when native &lt;details&gt; support is missing.</p>
+  </div>
+
+  <script>
+    const supportsDetails = 'open' in document.createElement('details');
+    console.log('<details> supported:', supportsDetails);
+
+    document.querySelectorAll('details').forEach(d => {
+      d.addEventListener('toggle', function() {
+        console.log('Details toggled, open =', this.open);
+      });
+    });
+  </script>
+
+</body>
+</html>

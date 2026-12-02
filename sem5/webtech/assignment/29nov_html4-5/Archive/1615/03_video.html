@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>3. Native Video Embedding</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  video { border: 1px solid #ccc; }
+  button { padding: 0.4rem 1rem; margin-right: 0.5rem; }
+</style>
+</head>
+<body>
+
+  <h1>HTML5 &lt;video&gt; Demo</h1>
+
+  <video id="myVideo" width="480" height="270" controls
+         poster="https://interactive-examples.mdn.mozilla.net/media/examples/flower-240x135.png">
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" type="video/webm">
+
+    <!-- ===== Legacy fallback (no native <video> support) ===== -->
+    <!-- Browsers without <video> support render this Flash object instead -->
+    <object width="480" height="270" data="player.swf">
+      <param name="movie" value="player.swf?file=flower.mp4" />
+      <p>Your browser doesn't support HTML5 video.
+         <a href="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">Download the video</a> instead.
+      </p>
+    </object>
+  </video>
+
+  <p>
+    <button onclick="document.getElementById('myVideo').play()">▶ Play</button>
+    <button onclick="document.getElementById('myVideo').pause()">⏸ Pause</button>
+  </p>
+
+  <script>
+    // Feature detection + console verification
+    const v = document.createElement('video');
+    console.log('MP4 support:', v.canPlayType('video/mp4'));
+    console.log('WebM support:', v.canPlayType('video/webm'));
+  </script>
+
+</body>
+</html>

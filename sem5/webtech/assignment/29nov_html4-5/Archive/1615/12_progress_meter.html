@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>12. Progress &amp; Meter Elements</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  .fallback-bar-outer { background:#ccc; width:200px; height:20px; display:none; }
+  .fallback-bar-inner { background:#3498db; width:0%; height:20px; }
+</style>
+</head>
+<body>
+
+  <h1>&lt;progress&gt; / &lt;meter&gt; Demo</h1>
+
+  <p>Progress (animates to 100%):</p>
+  <progress id="bar" value="0" max="100">
+    <!-- ===== Legacy fallback content ===== -->
+    <span class="fallback-bar-outer" style="display:inline-block;">
+      <span class="fallback-bar-inner" id="fallbackInner"></span>
+    </span>
+  </progress>
+
+  <p>Meter (disk usage example, static):</p>
+  <meter value="0.6" min="0" max="1" low="0.3" high="0.7" optimum="1"></meter>
+
+  <script>
+    const supportsProgress = 'value' in document.createElement('progress');
+    console.log('<progress> supported:', supportsProgress);
+
+    let pct = 0;
+    const bar = document.getElementById('bar');
+    const fallbackInner = document.getElementById('fallbackInner');
+
+    const interval = setInterval(() => {
+      pct += 10;
+      bar.value = pct;
+      if (fallbackInner) fallbackInner.style.width = pct + '%'; // legacy div-bar kept in sync
+      if (pct >= 100) clearInterval(interval);
+    }, 500);
+  </script>
+
+</body>
+</html>

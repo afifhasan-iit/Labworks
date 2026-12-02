@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>14. Responsive Image Delivery (picture/srcset)</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  img { max-width: 100%; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+
+  <h1>&lt;picture&gt; / srcset Demo</h1>
+
+  <p>Resize the browser window below 600px width to see the image source swap
+     (check DevTools &rarr; Network tab to confirm which file is requested).</p>
+
+  <picture>
+    <source media="(max-width: 600px)"
+            srcset="https://via.placeholder.com/300x150?text=Mobile+Image">
+    <source media="(min-width: 601px)"
+            srcset="https://via.placeholder.com/800x400?text=Desktop+Image">
+    <!-- ===== Required fallback <img>, also serves legacy browsers ===== -->
+    <img src="https://via.placeholder.com/800x400?text=Desktop+Image" alt="Responsive demo image">
+  </picture>
+
+  <script>
+    const supportsSrcset = 'srcset' in document.createElement('img');
+    console.log('srcset supported:', supportsSrcset);
+    // Legacy fallback note: browsers without <picture>/srcset support simply
+    // use the base <img src="..."> above automatically — no script required.
+    // For finer control in such browsers, picturefill.js can be included:
+    // <script src="picturefill.min.js"></script>
+  </script>
+
+</body>
+</html>

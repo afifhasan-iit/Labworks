@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>13. Session History API (pushState)</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  a { margin-right: 1rem; }
+  #content { border:1px solid #ccc; padding:1rem; margin-top:1rem; }
+</style>
+</head>
+<body>
+
+  <h1>History API (pushState) Demo</h1>
+
+  <nav>
+    <a href="/page1" onclick="goTo(event, 'page1')">Page 1</a>
+    <a href="/page2" onclick="goTo(event, 'page2')">Page 2</a>
+    <a href="/page3" onclick="goTo(event, 'page3')">Page 3</a>
+  </nav>
+
+  <div id="content">Page 1 content</div>
+
+  <p style="font-size:0.85em;color:#888;">
+    Try clicking the links above, then press the browser's Back button —
+    the URL and content both update without a full page reload.
+  </p>
+
+  <script>
+    const supportsHistory = !!(window.history && window.history.pushState);
+    console.log('History API (pushState) supported:', supportsHistory);
+
+    function render(page) {
+      document.getElementById('content').textContent = page + ' content';
+    }
+
+    function goTo(e, page) {
+      e.preventDefault();
+      if (supportsHistory) {
+        history.pushState({ page: page }, '', '/' + page);
+      } else {
+        // ===== Legacy fallback: hash-based routing =====
+        location.hash = page;
+      }
+      render(page);
+    }
+
+    window.addEventListener('popstate', (e) => {
+      render(e.state ? e.state.page : 'page1');
+    });
+
+    // Legacy fallback listener for hash-based navigation
+    window.addEventListener('hashchange', () => {
+      render(location.hash.replace('#', '') || 'page1');
+    });
+  </script>
+
+</body>
+</html>
